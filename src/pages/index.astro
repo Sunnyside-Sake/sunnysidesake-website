@@ -10,6 +10,7 @@ import { Image } from 'astro:assets';
  */
 import heroImage from '../assets/hero-cutout.png';
 import { t } from '../i18n/en';
+import { newsletterEnabled, newsletterAction } from '../config/newsletter';
 import { getCollection } from 'astro:content';
 import { loadReadings } from '../lib/readings';
 
@@ -191,26 +192,45 @@ const totalReadings = batches.reduce((n, b) => n + loadReadings(b.data.id).lengt
   }
 
   {/* ============ NEWSLETTER ============ */}
-  <section class="border-t border-ink-800">
-    <div class="max-w-6xl mx-auto px-6 py-12 md:py-14">
-      <h2 class="display text-2xl md:text-3xl max-w-xl">{t.newsletter.heading}</h2>
-      {/* TODO Phase 5: wire to Buttondown. Inert until then — deliberately
-          not a fake form that silently swallows an address. */}
-      <form class="mt-8 flex flex-wrap gap-3 max-w-md" onsubmit="return false;">
-        <input
-          type="email"
-          placeholder={t.newsletter.placeholder}
-          disabled
-          class="tabular flex-1 min-w-[240px] bg-ink-900 border border-ink-800 px-4 py-3 text-sm placeholder:text-ink-500 focus:outline-none focus:border-flare transition-colors disabled:opacity-60"
-        />
-        <button
-          type="submit"
-          disabled
-          class="label bg-ink-100 text-ink-950 px-6 py-3 hover:bg-flare transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-        >
-          {t.newsletter.submit}
-        </button>
-      </form>
-    </div>
-  </section>
+  {/* Rendered only when a Buttondown username is configured. With no account
+      the whole section is omitted rather than shipping a disabled form that
+      reads as broken — see src/config/newsletter.ts. */}
+  {
+    newsletterEnabled && (
+      <section class="border-t border-ink-800">
+        <div class="max-w-6xl mx-auto px-6 py-12 md:py-14">
+          <h2 class="display text-2xl md:text-3xl max-w-xl">{t.newsletter.heading}</h2>
+
+          {/* Plain POST, no JavaScript. The subscriber lands on Buttondown's
+              confirmation page; t.newsletter.note warns them first. */}
+          <form
+            action={newsletterAction}
+            method="post"
+            class="mt-8 flex flex-wrap gap-3 max-w-md"
+          >
+            <label class="sr-only" for="newsletter-email">
+              {t.newsletter.label}
+            </label>
+            <input
+              id="newsletter-email"
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder={t.newsletter.placeholder}
+              class="tabular flex-1 min-w-[240px] bg-ink-900 border border-ink-800 px-4 py-3 text-sm placeholder:text-ink-500 focus:outline-none focus:border-flare transition-colors"
+            />
+            <button
+              type="submit"
+              class="label bg-ink-100 text-ink-950 px-6 py-3 hover:bg-flare transition-colors"
+            >
+              {t.newsletter.submit}
+            </button>
+          </form>
+
+          <p class="label mt-4 text-ink-500">{t.newsletter.note}</p>
+        </div>
+      </section>
+    )
+  }
 </Layout>

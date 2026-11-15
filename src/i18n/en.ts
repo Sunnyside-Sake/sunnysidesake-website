@@ -139,6 +139,14 @@ export const en = {
     heading: 'Get notified when a batch drops',
     placeholder: 'you@example.com',
     submit: 'Subscribe',
+    /** Visually hidden — the placeholder is not an accessible name. */
+    label: 'Email address',
+    /**
+     * A plain form POST hands the subscriber to Buttondown's confirmation
+     * page, so say that before they click rather than letting the site
+     * appear to break.
+     */
+    note: 'Opens a confirmation step. No sales, no forwarding — batch notes only.',
   },
 
   footer: {
