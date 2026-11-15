@@ -20,6 +20,12 @@ water: NYC Tap
 # what the printed label states.
 grade: Junmai
 
+# Cloudy. Sits alongside the grade rather than replacing it — a sake can be
+# Junmai AND nigori, which is why style is a list and not part of `grade`.
+# Second nigori in the catalogue after 004.
+style:
+  - Nigori
+
 labelFront: "./label-front.png"
 labelBack: "./label-back.png"
 # Both in-situ shots moved to the gallery; this cutout is all that is left.
