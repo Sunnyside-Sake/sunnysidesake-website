@@ -10,10 +10,32 @@ import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 interface Props {
   title?: string;
   description?: string;
+  /**
+   * Suppress canonical/og:url and ask crawlers not to index. For the 404 page:
+   * it is served at every unmatched path, so a canonical pointing at /404/
+   * would assert that a route exists there, and nothing on it should be
+   * indexed at all.
+   */
+  noindex?: boolean;
 }
 
-const { title, description = t.meta.defaultDescription } = Astro.props;
+const { title, description = t.meta.defaultDescription, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} — ${t.brand.name}` : `${t.brand.name}`;
+
+/**
+ * Absolute URLs for the social/canonical tags.
+ *
+ * Open Graph requires absolute URLs. og:image was emitted as "/favicon-512.png",
+ * which has no host, so scrapers could not resolve it and every shared link
+ * previewed with no image — including a bottle's QR link forwarded to someone.
+ *
+ * `site` in astro.config.mjs is what makes this work and was otherwise unread
+ * by anything in the project. If it is ever removed these throw at build time,
+ * which is the behaviour we want: a loud failure beats silently shipping
+ * relative URLs that only misbehave once the page is shared.
+ */
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const ogImageUrl = new URL('/favicon-512.png', Astro.site);
 
 /**
  * Only routes that actually exist belong here. /artists, /journal and /about
@@ -59,10 +81,19 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
     <meta name="theme-color" content={themeBg[defaultTheme]} />
 
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/favicon-512.png" />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    {/* The mark, not the batch. Good enough as a floor on every page, but a
+        batch page would preview far better with its own label art — that
+        needs a per-page image prop and is a separate change. */}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={t.brand.name} />
+    <meta property="og:site_name" content={t.brand.name} />
     <meta name="twitter:card" content="summary" />
 
     {/* Preload the two faces used above the fold — avoids a flash of fallback
