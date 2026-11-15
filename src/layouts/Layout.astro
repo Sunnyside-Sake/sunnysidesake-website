@@ -16,21 +16,25 @@ const { title, description = t.meta.defaultDescription } = Astro.props;
 const pageTitle = title ? `${title} — ${t.brand.name}` : `${t.brand.name}`;
 
 /**
- * Makgeolli is deliberately NOT here. It is a one-off experiment, not a
- * product line, and equal nav billing would claim otherwise. It stays fully
- * published and reachable — linked from the foot of the sake index and from
- * the footer — just not presented as a second line.
+ * Only routes that actually exist belong here. /artists, /journal and /about
+ * were listed before they were built, which put three 404s on every page of
+ * the site — 36 broken links. Their collections are still empty and the about
+ * copy is unwritten, so they come back when there is something behind them,
+ * not before. The i18n strings for all three are already in place.
  *
- * The gallery uses the short label "Wild" rather than "In the wild" or
- * "Gallery": five items is the most this row fits on a 375px phone, and only
- * with the shortest label that still reads.
+ * Makgeolli is deliberately NOT here either, for a different reason: it is a
+ * one-off experiment, not a product line, and equal nav billing would claim
+ * otherwise. It stays fully published and reachable — linked from the foot of
+ * the sake index and from the footer — just not presented as a second line.
+ *
+ * The gallery uses the short label "Wild" rather than "In the wild": measured
+ * at 375px, five items at desktop spacing need 372px inside a 327px content
+ * box, and only the shortest label fits. That ceiling still applies if the
+ * three routes above are restored — re-measure before adding a fifth.
  */
 const navItems = [
   { href: '/batches', label: t.nav.batches },
   { href: '/gallery', label: t.gallery.navLabel },
-  { href: '/artists', label: t.nav.artists },
-  { href: '/journal', label: t.nav.journal },
-  { href: '/about', label: t.nav.about },
 ];
 
 const path = Astro.url.pathname;
@@ -111,8 +115,12 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
           </span>
         </a>
 
+        {/* Gaps are back to comfortable now that this is two items; they were
+            tightened to gap-2 only to fit five on a phone. The list stays its
+            own scroll container so that however many items return, the nav
+            scrolls internally instead of widening the document. */}
         <ul
-          class="flex items-center gap-2 sm:gap-6 min-w-0 overflow-x-auto
+          class="flex items-center gap-5 sm:gap-6 min-w-0 overflow-x-auto
                  [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {

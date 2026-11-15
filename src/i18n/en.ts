@@ -81,7 +81,7 @@ export const en = {
   gallery: {
     title: 'In the wild',
     titleJa: '野生',
-    intro: 'Bottles out of the brewery — on bars, on shelves, in front of people.',
+    intro: 'Bottles out of the brewery.',
     empty: 'Nothing here yet.',
     footnote: 'Spotted a bottle somewhere? hello@sunnysidesake.com',
     navLabel: 'Wild',
@@ -116,6 +116,23 @@ export const en = {
 
   about: {
     title: 'About',
+  },
+
+  notFound: {
+    code: '404',
+    title: 'Nothing here',
+    body: 'This page does not exist.',
+    /**
+     * A QR code printed on a bottle outlives the page it points at, and a
+     * bottle can reach someone long before — or long after — its batch is
+     * published. That reader has a physical object in hand and no idea why
+     * the link failed, so the page says so explicitly rather than leaving
+     * them at a generic dead end.
+     */
+    scanned: 'Scanned a bottle and landed here? That batch may not be published yet.',
+    contact: 'hello@sunnysidesake.com',
+    toBatches: 'All batches',
+    toGallery: 'In the wild',
   },
 
   newsletter: {
