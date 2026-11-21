@@ -13,7 +13,13 @@ export const en = {
   brand: {
     name: 'Sunnyside Sake',
     nameJa: 'サニーサイド',
-    tagline: 'Small-batch experimental. Published in full.',
+    /**
+     * Was "Small-batch experimental. Published in full." The paired-fragment
+     * cadence read as machine-written, and the second half claimed something
+     * the site cannot currently back: no batch has a readings.csv yet.
+     * Restore the fuller line only once there is data behind it.
+     */
+    tagline: 'Small-batch experimental.',
   },
 
   nav: {
