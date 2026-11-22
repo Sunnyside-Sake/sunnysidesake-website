@@ -18,8 +18,14 @@ export const en = {
      * cadence read as machine-written, and the second half claimed something
      * the site cannot currently back: no batch has a readings.csv yet.
      * Restore the fuller line only once there is data behind it.
+     *
+     * No terminal period. It was only ever the separator between those two
+     * fragments and has no job with one fragment left, it is the only
+     * punctuated tagline on the site (all eight batch taglines run bare), and
+     * at display size a lone full stop hangs in the whitespace as a speck.
+     * A restored two-part line would need it back.
      */
-    tagline: 'Small-batch experimental.',
+    tagline: 'Small-batch experimental',
   },
 
   nav: {
