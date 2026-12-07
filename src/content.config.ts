@@ -108,6 +108,22 @@ const batches = defineCollection({
      * come back with a sauce dish and a Bowser figurine attached.
      */
     bottleCutout: image().optional(),
+
+    /**
+     * Overrides the default "<name> bottle" alt text.
+     *
+     * Exists so that an image which is NOT a straight photograph of the batch
+     * can say so, and say it next to the image rather than in a template the
+     * reader never sees. 007 is the first: a generated render, made because
+     * the batch is still fermenting and has never been bottled or shot.
+     *
+     * The disclosure belongs in the content file, not in b/[id].astro,
+     * because it is a fact about one batch's image and not about how batch
+     * pages work. If a batch is later reshot, deleting this line is the whole
+     * change.
+     */
+    bottleAltText: z.string().optional(),
+
     bottleAlt: image().optional(),
     labelFront: image().optional(),
     labelBack: image().optional(),

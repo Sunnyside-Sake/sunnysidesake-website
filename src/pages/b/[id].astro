@@ -140,7 +140,7 @@ const vitals = [
             d.bottleCutout ? (
               <Image
                 src={d.bottleCutout}
-                alt={`${d.name} bottle`}
+                alt={d.bottleAltText ?? `${d.name} bottle`}
                 widths={[280, 560]}
                 sizes="280px"
                 class="w-auto h-auto max-h-[460px] mx-auto [filter:drop-shadow(0_10px_14px_rgb(0_0_0_/_0.22))]"
@@ -148,7 +148,7 @@ const vitals = [
             ) : d.bottle ? (
               <Image
                 src={d.bottle}
-                alt={`${d.name} bottle`}
+                alt={d.bottleAltText ?? `${d.name} bottle`}
                 widths={[280, 560]}
                 sizes="280px"
                 class="w-full h-auto border border-ink-800"

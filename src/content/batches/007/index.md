@@ -32,7 +32,23 @@ water: Spring
 labelFront: "./label-front.png"
 labelBack: "./label-back.png"
 
+# GENERATED IMAGE, not a photograph. This batch has never been bottled — it
+# went into moromi on 2026-11-09 and is still fermenting — so no bottle of
+# lucky 7 exists to photograph. The render was made from two references: this
+# batch's own label-front.png, and 001's bottle.jpg for the glass and cap.
+#
+# Verified before it landed here, against label-front.png:
+#   arch aspect 0.863 vs 0.871 (0.9% apart), five arches, gradient running red
+#   to orange left-to-right, strings "lucky 7" / "Sunnyside" / "Sake" exact,
+#   no invented text, and only 18 pixels of the original artwork unmatched.
+#   Cutout soft edge 1.5% — tighter than the real-photo cutouts at 1.8-1.9%.
+#
+# Replace with a real photograph once the batch is bottled, and delete
+# bottleAltText in the same commit.
+bottleCutout: "./bottle-cutout.png"
+bottleAltText: "Rendering of the lucky 7 bottle; this batch is still fermenting and has not been bottled."
+
 # TODO — not on the labels, needs your records:
 #   grade, released, abv, smv, acidity, tastingNotes, servingTemp, pairing,
-#   thesis, batchNotes, readings.csv, bottle photo
+#   thesis, batchNotes, readings.csv, and a real bottle photo once bottled
 ---
