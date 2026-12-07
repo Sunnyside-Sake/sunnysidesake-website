@@ -1,0 +1,87 @@
+# Build the Astro site and publish it to GitHub Pages.
+#
+# HOSTING SPLIT: GitHub Pages serves the site. Gandi only holds DNS — the apex
+# A/AAAA records point at GitHub's Pages addresses and `www` CNAMEs to
+# sunnyside-sake.github.io. Gandi hosts nothing. See PLAN.md §9.
+#
+# THE TRAILING SLASH MATTERS. Printed bottle labels encode
+# https://sunnysidesake.com/b/001/ and /m/001/ with a trailing slash, and those
+# QR codes cannot be recalled. Astro's default build emits a directory with an
+# index.html per route, so the printed paths resolve as-is. Never set a `base`
+# or `build.format: 'file'` — either one breaks every bottle already out there.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Re-run a deploy from the Actions tab without an empty commit — needed after
+  # changing the custom domain or toggling Enforce HTTPS, both of which are
+  # repo settings rather than code.
+  workflow_dispatch:
+
+# Least privilege. The build reads the repo; the deploy mints a Pages
+# deployment and an OIDC token proving it came from this workflow.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time. cancel-in-progress is deliberately false: killing a
+# half-finished deploy can leave Pages serving a partial build.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          # Matches local dev (24.19.0) and satisfies engines.node >=22.12.0.
+          node-version: 24
+          cache: npm
+
+      - uses: actions/configure-pages@v6
+
+      # `ci`, not `install`: fails loudly if package-lock.json and
+      # package.json disagree instead of quietly resolving a different
+      # dependency tree than the one built locally.
+      - run: npm ci
+
+      - run: npm run build
+
+      # The custom domain lives or dies by public/CNAME surviving into dist/.
+      # Without it Pages serves the site at sunnyside-sake.github.io and every
+      # printed QR code 404s. Cheaper to fail here than to find out from a
+      # bottle in someone's hand.
+      - name: Verify the custom domain and QR routes survived the build
+        run: |
+          test -f dist/CNAME || { echo "::error::dist/CNAME is missing"; exit 1; }
+          grep -qx 'sunnysidesake.com' dist/CNAME \
+            || { echo "::error::dist/CNAME says '$(cat dist/CNAME)'"; exit 1; }
+          test -f dist/404.html || { echo "::error::dist/404.html is missing"; exit 1; }
+          test -f dist/index.html || { echo "::error::dist/index.html is missing"; exit 1; }
+          # Directory-per-route check against a path that exists on printed
+          # labels. If this ever fails because batch 001 was unpublished, the
+          # guard is doing its job: a QR code in the world points here.
+          test -f dist/b/001/index.html \
+            || { echo "::error::dist/b/001/index.html is missing — printed QR target"; exit 1; }
+          echo "CNAME: $(cat dist/CNAME) — routes OK"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
