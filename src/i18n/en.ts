@@ -45,7 +45,12 @@ export const en = {
   batches: {
     title: 'Batches',
     // Framing, not concealment — see PLAN.md §2.
-    intro: 'R&D batches, published in full. Every reading, every mistake.',
+    //
+    // Dropped "published in full" from the middle. It read as a claim about
+    // what is already on the page, and nothing backs it: no batch has a
+    // readings.csv. The rest is intent, not inventory — what this page is for
+    // — so it stays. Put the phrase back once a batch ships with its readings.
+    intro: 'R&D batches. Every reading, every mistake.',
     empty: 'No batches published yet.',
     released: 'Released',
     active: 'Active',
