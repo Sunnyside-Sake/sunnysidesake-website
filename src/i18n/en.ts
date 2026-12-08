@@ -169,8 +169,26 @@ export const en = {
   },
 
   meta: {
+    /**
+     * Fallback <meta name="description"> for any page that passes none — in
+     * practice the home page and /batches, the two most-linked pages on the
+     * site. Batch pages override it with their own tagline.
+     *
+     * Was "...Every batch published in full — fermentation data, tasting
+     * notes, and label collaborations." All three of those clauses were
+     * unbacked: no batch has a readings.csv (b/[id].astro renders "No readings
+     * recorded for this batch."), `sensory` is empty on all seven, and
+     * `labelArtBy` is empty on all seven, so no collaborator is credited
+     * anywhere. This was the same overclaim that got the tagline's second half
+     * cut — it had just survived here, where it was less visible.
+     *
+     * What replaced it is checked against the content: rice, koji, yeast and
+     * both label images are present on 7/7 batches. Keep it that way — if a
+     * clause here stops being true of every batch, cut the clause rather than
+     * letting the description drift ahead of the data again.
+     */
     defaultDescription:
-      'Small-batch experimental sake from Sunnyside. Every batch published in full — fermentation data, tasting notes, and label collaborations.',
+      'Small-batch experimental sake from Sunnyside, Queens. Every R&D batch with its rice, koji, yeast, and label art.',
   },
 } as const;
 
